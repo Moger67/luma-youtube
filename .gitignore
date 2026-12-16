@@ -1,0 +1,22 @@
+# Local files outside the extension
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+*.zip
+*.crx
+*.bak
+*.tmp
+node_modules/
+work/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.user
+*.local
+*.sqlite*
+*.har

@@ -1,0 +1,82 @@
+/* The frame is drawn once at low resolution, behind the site and outside the video. */
+html[data-luma-wall] body,html[data-luma-quiet] body {background:transparent!important}
+#luma-wall {
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  width:100vw;height:100vh;object-fit:cover;transform:scale(1.13);
+  will-change:transform;
+}
+#luma-wall[hidden] {display:none!important}
+html[data-luma-wall] ytd-app {background:rgb(252 252 255 / calc(.97 - var(--luma-power) * .55))!important}
+html[dark][data-luma-wall] ytd-app {background:rgb(9 9 17 / calc(.97 - var(--luma-power) * .59))!important}
+html[data-luma-wall] :is(ytd-page-manager,ytd-watch-flexy,#columns,#secondary,#secondary-inner,#related,#primary,#primary-inner,#below,ytd-watch-metadata,#panels,#cinematics) {
+  background:transparent!important;
+}
+html[data-luma-wall] #cinematics {display:none!important}
+html[data-luma-wall] :is(#secondary-inner,#below) {
+  border-radius:20px;
+  background:color-mix(in srgb,var(--luma-base) 28%,transparent)!important;
+}
+html[data-luma-wall] #below {padding:8px 12px;box-sizing:border-box}
+html[data-luma-wall] #secondary-inner {padding-inline:8px;box-sizing:border-box}
+html[data-luma-wall] #movie_player > #luma-ambient {opacity:calc(.25 + var(--luma-power) * .78)}
+html[data-luma-quiet],html[data-luma-quiet] body {overflow:hidden!important;background-color:#080811!important}
+html[data-luma-quiet][data-luma-wall] body {background:transparent!important}
+html[data-luma-quiet] ytd-app {background:transparent!important}
+html[data-luma-quiet] #luma-wall {opacity:calc(.16 + var(--luma-power) * .85)}
+html[data-luma-quiet] :is(ytd-masthead,#masthead-container,#guide-wrapper,#secondary,#secondary-inner,#related,#below,#panels,ytd-watch-metadata,#comments,ytd-comments,#chat,#chat-container,ytd-mini-guide-renderer,#cinematics,ytd-notification-topbar-button-renderer,yt-notification-action-renderer,tp-yt-paper-toast,#luma-picks,#luma-exit,ytd-engagement-panel-section-list-renderer,#player-ads + #meta,.ytp-ce-element,.ytp-cards-teaser,.ytp-cards-button,.ytp-watermark,.ytp-pause-overlay,.ytp-pause-overlay-container,.ytp-endscreen-content,.ytp-videowall-still,.ytp-suggested-action,.ytp-paid-content-overlay:empty,.ytp-fullscreen-quick-actions) {
+  display:none!important
+}
+html[data-luma-quiet] :is(ytd-page-manager,ytd-watch-flexy,#columns,#primary,#primary-inner,#player,#player-container,#player-container-outer,ytd-player) {background:transparent!important;box-shadow:none!important}
+html[data-luma-quiet]:not(:has(:fullscreen)) #movie_player {
+  position:fixed!important;z-index:2110!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(94vw,calc(90vh * var(--luma-ratio,1.77778)))!important;
+  height:min(90vh,calc(94vw / var(--luma-ratio,1.77778)))!important;
+  border-radius:18px!important;box-shadow:0 12px 70px #0006!important;
+}
+html[data-luma-quiet]:not(:has(:fullscreen)) #movie_player:not(.ad-showing) .html5-video-container > video.html5-main-video {
+  width:100%!important;height:100%!important;inset:0!important;object-fit:contain!important;
+}
+html[data-luma-quiet]:not(:has(:fullscreen)) #movie_player .html5-video-container {width:100%!important;height:100%!important}
+#luma-quiet-exit {
+  position:fixed;z-index:2444;top:14px;right:18px;font:500 14px/1.2 Roboto,Arial,sans-serif;
+  background:#141323d9;color:#fff;backdrop-filter:blur(18px);padding:11px 18px;border-radius:22px;border:1px solid #fff3;
+  cursor:pointer;white-space:pre;transition:opacity .25s;opacity:0;pointer-events:none
+}
+#luma-quiet-exit:is(.luma-visible,:focus-visible,:hover) {opacity:1;pointer-events:auto}
+html:has(:fullscreen) #luma-quiet-exit {display:none}
+.luma-extra {
+  color:var(--luma-text)!important;text-decoration:none!important;
+  display:block;min-width:0;box-sizing:border-box;font:14px/1.36 Roboto,Arial,sans-serif;
+  margin:0 8px 26px;width:calc(25% - 16px);align-self:flex-start;
+}
+.luma-extra > div:first-child {position:relative;overflow:hidden;border-radius:14px;background:#8882}
+.luma-extra img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .24s}
+.luma-extra:hover img {transform:scale(1.04)}
+.luma-extra time {position:absolute;bottom:6px;right:6px;color:white;background:#06060bd9;border-radius:5px;font:500 12px/1.3 Roboto,Arial,sans-serif;padding:2px 5px}
+.luma-extra > div:last-child {min-width:0;padding:10px 0 0}
+.luma-extra b {font-weight:600;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px;line-height:1.28;margin-bottom:4px;overflow-wrap:anywhere}
+.luma-extra span,.luma-extra em {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--luma-muted)}
+.luma-extra em {margin-top:5px;max-width:95%;width:fit-content;background:rgb(var(--luma-a)/.14);border-radius:8px;color:var(--luma-tint);font:500 12px/1.35 Roboto,Arial,sans-serif;padding:2px 7px}
+.luma-extra.luma-related {display:grid;grid-template-columns:44% minmax(0,1fr);align-items:start;gap:10px;width:100%;margin:12px 0 16px;font-size:12px}
+.luma-extra.luma-related > div:last-child {padding:0}
+.luma-extra.luma-related b {font-size:14px}
+.luma-extra.luma-related > div:first-child {border-radius:10px}
+@media (prefers-reduced-motion:reduce) {.luma-extra img,#luma-quiet-exit {transition:none!important}}
+[data-luma-promoted],.luma-extra time:empty {display:none!important}
+#luma-interests {
+  display:block;position:relative;box-sizing:border-box;width:calc(100% - 48px);
+  margin:16px auto;padding:16px 20px;border-radius:20px;align-self:center;
+  color:var(--luma-text);background:linear-gradient(110deg,rgb(var(--luma-a)/.12),rgb(var(--luma-b)/.07));
+  font:500 15px/1.45 Roboto,"Segoe UI",sans-serif;
+}
+#luma-interests.luma-narrow {width:100%;margin:0 0 16px;padding:12px 14px;font-size:14px}
+#luma-interests > div:nth-child(2){display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#luma-interests > div:nth-child(2) a {
+  display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font-size:13px;font-weight:500;line-height:20px;text-decoration:none;
+  color:var(--luma-tint);background:rgb(var(--luma-a)/.12);padding:4px 11px;border-radius:15px
+}
+#luma-interests > div:nth-child(2) a:hover {background:rgb(var(--luma-a)/.22)}
+.luma-standalone:not(:empty) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px;margin-top:15px}
+.luma-standalone .luma-extra {width:100%!important;margin:0!important}

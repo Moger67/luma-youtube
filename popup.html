@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Люма для YouTube</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="common.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <canvas id="wave" width="1140" height="360" aria-hidden="true"></canvas>
+    <img src="icons/luma.svg" alt="" width="42" height="42">
+    <div><h1>Люма</h1><span>для YouTube</span></div>
+    <label class="power"><span id="status">Включено</span><input id="enabled" type="checkbox" role="switch" aria-label="Включить расширение"></label>
+  </header>
+  <nav aria-label="Настройки">
+    <button aria-pressed="true" data-page="play">Просмотр</button>
+    <button aria-pressed="false" data-page="feed">Лента</button>
+    <button aria-pressed="false" data-page="look">Оформление</button>
+  </nav>
+  <main>
+    <section id="play">
+      <label class="row"><i data-icon="moon"></i><span>Не беспокоить<small>Только плеер · Alt + M · выход по Esc</small></span><input type="checkbox" role="switch" id="quiet"></label>
+      <label class="row"><i data-icon="votes"></i><span>Счётчик дизлайков<small>Оценка рядом с кнопкой 👎︎</small></span><input type="checkbox" role="switch" id="votes"></label>
+      <label class="row"><i data-icon="focus"></i><span>Режим фокуса<small>Без рекомендаций и комментариев</small></span><input type="checkbox" role="switch" id="focus"></label>
+      <label class="row short"><span>Автопауза при смене вкладки</span><input type="checkbox" role="switch" id="autoPause"></label>
+      <div class="row timer"><i data-icon="timer"></i><span>Таймер сна<small id="sleepStatus" aria-live="polite">Пауза в текущей вкладке</small></span></div>
+      <div id="times">
+        <button data-time="15">15 мин</button><button data-time="30">30 мин</button><button data-time="60">1 час</button><button data-time="0">Выкл.</button>
+      </div>
+      <p class="note">Для оценки дизлайков Люма передаёт ID видео сервису <a href="https://returnyoutubedislike.com/" target="_blank" rel="noopener noreferrer">Return YouTube Dislike ↗</a>.</p>
+    </section>
+    <section id="feed" hidden>
+      <label class="row"><i data-icon="spark"></i><span>Моя волна<small>Добавлять видео из поиска YouTube</small></span><input type="checkbox" role="switch" id="picks"></label>
+      <label class="field">Мои интересы<input id="favorite" maxlength="250" placeholder="Подкасты, новости, спорт"></label>
+      <small id="interestStatus" role="status"></small>
+      <div class="density"><select id="interval" aria-label="Частота видео по интересам"><option value="2">Каждое 2-е видео</option><option value="3">Каждое 3-е видео</option><option value="5">Каждое 5-е видео</option></select><button id="remix">↻ Перемешать</button></div>
+      <label class="field">Скрывать темы и каналы<input id="muted" maxlength="250" placeholder="Спойлеры, канал, @автор"></label>
+      <small class="help">Разделяйте запятыми. Скрытые темы важнее интересов.</small>
+      <label class="row short"><span>Скрыть просмотренные</span><input type="checkbox" role="switch" id="watched"></label>
+      <label class="row short"><span>Скрыть Shorts в ленте</span><input type="checkbox" role="switch" id="shorts"></label>
+    </section>
+    <section id="look" hidden>
+      <label class="row"><i data-icon="glass"></i><span>Стеклянные панели<small>Мягкий фон без жёстких рамок</small></span><input type="checkbox" role="switch" id="glass"></label>
+      <div id="tone">
+        <label for="blur">Прозрачность <output for="blur" id="amount"></output></label>
+        <input id="blur" type="range" min="15" max="85" step="5">
+        <div class="palette"><span>Оттенок</span>
+          <button data-color="iris" aria-label="Сирень" title="Сирень"></button>
+          <button data-color="lagoon" aria-label="Лагуна" title="Лагуна"></button>
+          <button data-color="sunset" aria-label="Закат" title="Закат"></button>
+          <button data-color="smoke" aria-label="Графит" title="Графит"></button>
+        </div>
+      </div>
+      <label class="row"><i data-icon="glow"></i><span>Живой фон<small>Размытый кадр за пределами плеера</small></span><input type="checkbox" role="switch" id="wall"></label>
+      <div id="powerLevel"><label for="intensity">Яркость фона <output for="intensity" id="brightness"></output></label>
+        <input id="intensity" type="range" min="10" max="90" step="5"></div>
+      <label class="row short"><span>Заполнить чёрные полосы</span><input type="checkbox" role="switch" id="glow"></label>
+    </section>
+  </main>
+  <footer><span id="saved" role="status">Настройки сохраняются автоматически</span><button id="reset">Сбросить</button></footer>
+</body></html>
