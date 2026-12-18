@@ -13,7 +13,7 @@ Luma.mix=(()=>{
     const group=categories.find(([pattern])=>pattern.test(term));
     return group ? group[1].test(hay) : hay.includes(term);
   }
-  let signature='', generation=0, results=[], ready=false, config, timer, observer;
+  let signature='', generation=0, results=[], ready=false, config, timer, observer, sample, dimensions;
   const cards=new Map(), promoted=new Set();
   const panel=document.createElement('section');
   panel.id='luma-interests';
@@ -50,7 +50,7 @@ Luma.mix=(()=>{
     }
   }
   function clear(){
-    observer?.disconnect();observer=null;
+    observer?.disconnect();observer=sample=dimensions=null;
     panel.remove();
     for(const node of promoted) node.removeAttribute('data-luma-promoted');
     promoted.clear();
@@ -87,15 +87,20 @@ Luma.mix=(()=>{
     a.append(cover,meta);
     return a;
   }
-  function resize() {
-    if (!config || config.side) return;
-    const first=config.slots.find(n=>n.isConnected && !promoted.has(n) && n.offsetWidth);
-    if(!first) return;
-    const style=getComputedStyle(first);
-    const width=first.getBoundingClientRect().width+'px',margin=style.margin;
-    for(const card of cards.values()){
-      if(card.style.width!==width) card.style.width=width;
-      if(card.style.margin!==margin) card.style.margin=margin;
+  function sizeCard(card){
+    if(!dimensions || card.parentElement===standalone) return;
+    const {width,margin}=dimensions;
+    if(card.style.width!==width) card.style.width=width;
+    if(card.style.margin!==margin) card.style.margin=margin;
+  }
+  function measure(entries) {
+    // ResizeObserver supplies the size after layout, without a synchronous reflow.
+    for(const entry of entries){
+      if(entry.target!==sample || !sample.isConnected) continue;
+      const width=entry.borderBoxSize[0].inlineSize;
+      if(!width) continue;
+      dimensions={width:width+'px',margin:getComputedStyle(sample).margin};
+      cards.forEach(sizeCard);
     }
   }
   function place(){
@@ -136,13 +141,14 @@ Luma.mix=(()=>{
     let previous=null;
     for(const [i,v] of plan.entries()){
       let node=cards.get(v.id);
-      if(!node || node.title!==v.name || node.querySelector('em').textContent!=='✦ '+v.topic){
+      if(!node || node.title!==v.name || node.querySelector('em').textContent!=='✦ '+v.topic ||
+         node.querySelector('span').textContent!==v.channel || node.querySelector('time').textContent!==(v.duration||'')){
         node?.remove();node=create(v,side);cards.set(v.id,node);
       }
       const index=(i+1)*every-1;
       const anchor=regular[index]||previous||regular.at(-1)||slots[0];
       if(anchor?.isConnected) {
-        if(anchor.nextElementSibling!==node) anchor.after(node);
+        if(anchor.nextElementSibling!==node) {anchor.after(node);sizeCard(node);}
       } else if(node.parentElement!==standalone) {
         node.style.width=node.style.margin='';
         standalone.append(node);
@@ -150,13 +156,13 @@ Luma.mix=(()=>{
       previous=node;
     }
     showPanel();
-    resize();
-    const sample=regular[0];
-    if(!side && sample && observer?.sample!==sample){
-      observer??=new ResizeObserver(resize);
-      observer.disconnect();
-      observer.sample=sample;
-      observer.observe(sample);
+    if(!side && sample!==regular[0]){
+      observer?.disconnect();
+      sample=regular[0];
+      if(sample){
+        observer??=new ResizeObserver(measure);
+        observer.observe(sample,{box:'border-box'});
+      }
     }
   }
   async function load(terms,seq,seed) {

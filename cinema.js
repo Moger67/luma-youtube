@@ -52,6 +52,15 @@ Luma.cinema=(()=>{
     if(frameId && video) video.cancelVideoFrameCallback(frameId);
     frameId=0;due=0;
   }
+  let visible=true;
+  // Keep the last frame on the wall while the player is scrolled out of view.
+  const visibility=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.target!==host || visible===entry.isIntersecting) continue;
+      visible=entry.isIntersecting;
+      refresh();
+    }
+  });
   const sizes=new ResizeObserver(entries=>{
     for(const entry of entries) if(entry.target===host) {
       const {width,height}=entry.contentRect;
@@ -102,7 +111,7 @@ Luma.cinema=(()=>{
   function nextFrame(now){
     frameId=0;
     if(!chrome.runtime?.id){disconnect();mode(false);return;}
-    if(!video || document.hidden) return;
+    if(!video || document.hidden || !visible) return;
     // Keep a steady cadence on both 24/25/30 and 50/60 fps sources.
     if(now>=due-5) {
       draw(now,false);
@@ -117,12 +126,13 @@ Luma.cinema=(()=>{
   }
   function refresh(){
     cancel();
-    if(!video || document.hidden) return;
+    if(!video || document.hidden || !visible) return;
     draw(performance.now(),true);
     schedule();
   }
   function disconnect(){
-    cancel();events?.abort();sizes.disconnect();hide();wall?.remove();bars?.remove();
+    cancel();events?.abort();sizes.disconnect();visibility.disconnect();visible=true;
+    hide();wall?.remove();bars?.remove();
     video=host=wall=bars=null;
   }
   function update(opts,next){
@@ -151,6 +161,7 @@ Luma.cinema=(()=>{
     for(const name of ['loadeddata','resize','playing','pause','seeked','ended','emptied'])
       video.addEventListener(name,refresh,{signal:events.signal});
     sizes.observe(host);
+    visibility.observe(host);
     shape=host.clientHeight ? host.clientWidth/host.clientHeight : 0;
     refresh();
   }

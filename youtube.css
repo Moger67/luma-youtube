@@ -19,14 +19,15 @@ html[data-luma-color="sunset"] {--luma-a:247 104 73;--luma-b:216 86 166}
 html[data-luma-color="smoke"] {--luma-a:116 124 146;--luma-b:116 136 153}
 html[data-luma-glass] {
   --luma-surface:color-mix(in srgb,var(--luma-panel) var(--luma-opacity),rgb(var(--luma-a) / .07));
-  --luma-frost:blur(20px) saturate(135%);
+  --luma-frost:blur(10px) saturate(120%);
 }
 html[data-luma-glass] ytd-app {
   background:
     radial-gradient(ellipse at 2% 12%,rgb(var(--luma-a) / .16),transparent 49%),
     radial-gradient(ellipse at 96% 78%,rgb(var(--luma-b) / .12),transparent 56%),
     var(--luma-base) !important;
-  background-attachment:fixed !important;
+  background-size:100% 115vh !important;
+  background-repeat:no-repeat !important;
 }
 html[data-luma-glass] :is(ytd-page-manager,ytd-watch-flexy,ytd-browse[page-subtype="home"],ytd-mini-guide-renderer,ytd-rich-grid-renderer) {
   background-color:transparent !important;
@@ -41,14 +42,13 @@ html[data-luma-glass] :is(ytd-watch-metadata #description,ytd-playlist-panel-ren
   ytd-searchbox #container,yt-searchbox .ytSearchboxComponentInputBox,yt-searchbox button.ytSearchboxComponentSearchButton,
   ytd-watch-metadata #actions button:not([aria-pressed=true]),ytd-feed-filter-chip-bar-renderer yt-chip-cloud-chip-renderer:not([selected]) #chip-container) {
   background:var(--luma-surface) !important;
-  backdrop-filter:var(--luma-frost);
   border-color:transparent !important;
   box-shadow:none !important;
 }
 html[data-luma-glass] ytd-watch-metadata #actions button:hover {background-color:rgb(var(--luma-a) / .22) !important}
 html[data-luma-glass] :is(ytd-watch-metadata #description,ytd-playlist-panel-renderer #container) {border-radius:18px !important}
 html[data-luma-glass] :is(ytd-watch-metadata #bottom-row,ytd-watch-metadata #top-row,ytd-guide-section-renderer) {border-color:transparent !important}
-html[data-luma-glass] ytd-rich-item-renderer #content {border-radius:16px;transition:background .18s ease}
+html[data-luma-glass] ytd-rich-item-renderer #content {border-radius:16px}
 html[data-luma-glass] ytd-rich-item-renderer:hover #content {background:var(--luma-surface)}
 #movie_player > #luma-ambient {
   position:absolute !important;
@@ -98,7 +98,6 @@ html:has(:fullscreen) #luma-exit {display:none}
   color:var(--luma-text);
   background:linear-gradient(120deg,rgb(var(--luma-a) / .13),rgb(var(--luma-b) / .07)),var(--luma-surface,var(--luma-panel));
   border-radius:21px;
-  backdrop-filter:var(--luma-frost,none);
   container-type:inline-size;
 }
 #luma-picks.luma-side {width:100%;margin:0 0 16px;padding:12px 14px 14px;border-radius:17px}
@@ -124,6 +123,3 @@ html:has(:fullscreen) #luma-exit {display:none}
 #luma-picks.luma-side img {margin:0;border-radius:10px}
 #luma-picks.luma-side b {font-size:14px}
 #luma-picks.luma-side :is(span,em) {font-size:12px}
-@media (prefers-reduced-motion:reduce) {
-  html[data-luma-glass] ytd-rich-item-renderer #content {transition:none}
-}

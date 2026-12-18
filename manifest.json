@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Люма для YouTube",
   "description": "Режим «Не беспокоить», живой фон из видео, рекомендации по интересам, оценка дизлайков и таймер сна.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "minimum_chrome_version": "120",
   "permissions": ["storage"],
   "host_permissions": ["https://returnyoutubedislikeapi.com/*", "https://www.youtube.com/*"],
